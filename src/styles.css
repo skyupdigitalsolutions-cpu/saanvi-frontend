@@ -1,0 +1,114 @@
+:root{
+  --bg:#0A0A0B; --card:#141417; --line:#232327;
+  --txt:#F4F4F5; --muted:#8A8A93; --orange:#FF6A1A;
+  --green:#22C55E; --red:#EF4444; --blue:#60A5FA;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:.2px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.pill .ind{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.pill.ok{color:var(--green);border-color:rgba(34,197,94,.3)} .pill.ok .ind{background:var(--green)}
+.pill.bad{color:var(--red);border-color:rgba(239,68,68,.3)} .pill.bad .ind{background:var(--red)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.pill.live .ind{animation:pulse 1.2s infinite}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.tcard{margin-top:16px}
+
+label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
+input{width:100%;background:#0E0E10;border:1px solid var(--line);color:var(--txt);padding:13px 14px;border-radius:11px;font-size:15px;outline:none}
+input:focus{border-color:var(--orange)}
+button{width:100%;margin-top:14px;background:var(--orange);color:#111;border:none;padding:14px;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.link{width:auto;margin:0;background:none;color:var(--txt);padding:6px 0;font-weight:600;font-size:13px;text-align:left}
+.note{font-size:12.5px;margin-top:12px;min-height:16px}
+.note.err{color:var(--red)} .note.ok{color:var(--green)}
+
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.stat:last-child{border-bottom:none}
+.stat .k{color:var(--muted);font-size:13px}
+.stat .v{font-size:17px;font-weight:700}
+
+.calls{list-style:none;margin:0;padding:0}
+.calls li{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.calls li:last-child{border-bottom:none}
+.calls .to{font-weight:600} .calls .meta{color:var(--muted);font-size:12px}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+
+.thead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tbox{background:#0E0E10;border:1px solid var(--line);border-radius:12px;height:300px;overflow-y:auto;padding:14px}
+.tline{margin:0 0 10px;font-size:14px;line-height:1.5}
+.tline .who{font-weight:700;font-size:11px;letter-spacing:.5px;display:block;margin-bottom:2px}
+.tline.caller .who{color:var(--blue)}
+.tline.saanvi .who{color:var(--orange)}
+.tline .say{color:var(--txt)}
+.tempty{color:var(--muted);font-size:13px;text-align:center;margin-top:120px}
+
+/* ---------- Phone / dialer card ---------- */
+.phone{display:flex;flex-direction:column;min-height:520px}
+.dial-display{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;
+  font-size:26px;font-weight:600;letter-spacing:1px;text-align:center;padding:6px 4px 12px;font-variant-numeric:tabular-nums}
+.dial-display:focus{border-color:var(--orange)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.keypad .key{margin:0;width:100%;aspect-ratio:auto;height:56px;border-radius:14px;background:#1C1C20;color:var(--txt);
+  border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;
+  transition:background .12s,transform .06s}
+.keypad .key:hover{background:#242429}
+.keypad .key:active{transform:scale(.96);background:#2C2C32}
+.keypad .d{font-size:21px;font-weight:600;line-height:1}
+.keypad .sub{font-size:9px;letter-spacing:1.5px;color:var(--muted);height:10px}
+.dial-actions{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:16px}
+.call-btn{margin:0;width:62px;height:62px;border-radius:50%;background:var(--green);color:#fff;display:flex;
+  align-items:center;justify-content:center;padding:0;box-shadow:0 6px 20px rgba(34,197,94,.3)}
+.call-btn:hover:not(:disabled){filter:brightness(1.08)}
+.back-btn{margin:0;width:auto;justify-self:end;background:none;color:var(--muted);font-size:22px;padding:8px 14px}
+.back-btn:hover:not(:disabled){color:var(--txt)}
+button.secondary{background:#1C1C20;color:var(--txt);border:1px solid var(--line)}
+
+.call-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 0 6px}
+.avatar{position:relative;width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#FF8A3D,var(--orange));
+  display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;color:#111;margin-bottom:30px}
+.avatar span{position:relative;z-index:1}
+.avatar.ringing::before,.avatar.ringing::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--orange);
+  animation:ring 1.8s ease-out infinite}
+.avatar.ringing::after{animation-delay:.9s}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.avatar.live{background:linear-gradient(135deg,#4ADE80,var(--green));box-shadow:0 0 0 6px rgba(34,197,94,.15)}
+.call-who{color:var(--muted);font-size:13px;margin-bottom:6px}
+.call-state{font-size:20px;font-weight:700}
+.phone.ringing .call-state,.phone.dialing .call-state{animation:pulse 1.4s infinite}
+.phone.connected .call-state{color:var(--green)}
+.phone.noanswer .call-state,.phone.failed .call-state{color:var(--red)}
+.call-timer{font-size:40px;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.call-sub{color:var(--muted);font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.call-err{color:var(--red);font-size:13px;margin-top:10px;max-width:300px;line-height:1.45;word-break:break-word}
+.call-hint{color:var(--muted);font-size:12px;margin-top:14px}
+.eq{display:flex;gap:4px;align-items:flex-end;height:22px;margin-top:14px}
+.eq i{width:4px;border-radius:2px;background:var(--green);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}
+.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
+@keyframes eq{0%,100%{height:5px}50%{height:22px}}
+.pill.ring{color:var(--orange);border-color:rgba(255,106,26,.35)} .pill.ring .ind{background:var(--orange)}
+.pill.ok{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.avatar.ringing::before,.avatar.ringing::after,.eq i,.pill.live .ind{animation:none}}
+.done-actions{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.done-actions button{margin-top:0}
+button.retry{background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+button.retry svg{width:18px;height:18px}
+.reset-note{text-align:center;color:var(--muted);font-size:12px;margin-top:10px;font-variant-numeric:tabular-nums}
+.rates{color:var(--muted);font-size:11.5px;margin-top:12px}
+.agent-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;background:#0E0E10;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+button.agent-opt{margin:0;padding:9px 8px;border-radius:9px;background:transparent;color:var(--muted);font-size:13px;font-weight:600}
+button.agent-opt.on{background:var(--orange);color:#111}
+button.agent-opt:not(.on):hover{color:var(--txt)}
